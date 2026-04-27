@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+body {
+ margin:0;
+ font-family:Poppins, sans-serif;
+ background:black;
+ color:#ffb6c1;
+ text-align:center;
+ overflow-x:hidden; /* only stop sideways scroll */
+}
+
+/* INTRO */
+.intro, .reveal {
+ height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+}
+
+/* ENVELOPE */
+.envelope {
+ width:150px;
+ height:100px;
+ position:relative;
+ cursor:pointer;
+}
+
+.body {
+ width:100%;
+ height:100%;
+ background:#ffb6c1;
+ border-radius:5px;
+}
+
+.flap {
+ position:absolute;
+ top:0;
+ width:0;
+ height:0;
+ border-left:75px solid transparent;
+ border-right:75px solid transparent;
+ border-bottom:50px solid #ff8fab;
+ transition:0.5s;
+}
+
+.envelope.open .flap {
+ transform:rotateX(180deg);
+}
+
+/* REVEAL */
+.reveal {
+ display:none;
+}
+
+/* TYPING CURSOR */
+#typing::after {
+ content:"|";
+ animation:blink 1s infinite;
+}
+
+@keyframes blink {
+ 0%{opacity:1;}
+ 50%{opacity:0;}
+ 100%{opacity:1;}
+}
+
+/* SLIDES */
+.slide {
+ display:none;
+ min-height:100vh;   /* changed from height */
+ justify-content:flex-start; /* start from top */
+ align-items:center;
+ flex-direction:column;
+ padding:40px 20px;
+ overflow-y:auto;   /* allows scrolling */
+}
+
+img {
+ max-width:300px;
+ border-radius:10px;
+ margin-top:20px;
+}
+
+/* BUTTON */
+button {
+ margin-top:20px;
+ padding:12px 25px;
+ border:none;
+ background:#ff8fab;
+ color:black;
+ cursor:pointer;
+ border-radius:5px;
+ transition:0.3s;
+}
+
+button:hover {
+ background:#ffb6c1;
+ transform:scale(1.05);
+ box-shadow:0 0 15px #ff8fab;
+}
+
+/* ANIMATION */
+@keyframes fade {
+ from{opacity:0;}
+ to{opacity:1;}
+}
+
+audio {
+ margin-top:15px;
+ width:250px;
+ border-radius:10px;
+}
+
+img {
+ max-width:300px;
+ border-radius:12px;
+ margin-top:20px;
+ box-shadow:0 0 15px rgba(255,182,193,0.5);
+}
+
+.slide.active {
+ display:flex;
+ opacity:1;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- KEYBOARD SOUND -->
+<audio id="typeSound" src="keyboard.mp3"></audio>
+
+<!-- INTRO -->
+<div id="intro" class="intro">
+  <div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="body"></div>
+  </div>
+  <h3>Tap to open 💌</h3>
+</div>
+
+<!-- REVEAL -->
+<div id="reveal" class="reveal">
+  <h1 id="typing"></h1>
+  <button onclick="startSlides()">Enter</button>
+</div>
+
+<!-- SLIDES -->
+
+<div class="slide">
+<h2>You’re confident </h2>
+<p>
+   
+ You carry yourself in a way that’s so bold and unapologetic, and I love that about you.
+</p>
+<p>
+ Even when you’re joking, there’s this natural confidence about you that just stands out.
+<br> </br>
+ It’s attractive and it’s so you.
+<br></br>
+(Aura dey cry fr)
+
+</p>
+<img src="confident.jpg" alt="proof">
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You always indulge mee</h2>
+<p>
+    Shylor, say no to me ke? It’s not possible😭<br> </br>
+Even the silliest things, you’d still agree, why? <br> </br> Cause you love your beautiful amazing, sugarlicous, sexy, gorgeous wife😙😙
+ 
+
+</p>
+<button onclick="playVoice('indulge.mp3')">▶ Play message</button>
+<p> If you like, sigh 700,000 times, yk you love indulging me </p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re unforgettable</h2>
+<p>
+There are moments with you that just stay with me.<br><br>
+Things you say, things you do… they linger in the best way.
+</p>
+
+<img src="unforget1.jpg" alt="proof">
+<img src="unforget2.jpg" alt="proof">
+<img src="unforget3.jpg" alt="proof">
+
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re the sweetest person, everrrr!!</h2>
+<p>
+    I’ll let the screenshots speak here😭
+</p>
+
+<img src="sweet1.jpg" alt="proof">
+<img src="sweet.jpg" alt="proof">
+
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re funny</h2>
+<p>
+    There’s never a dull moment with you 
+</p>
+<button onclick="playVoice('funny.mp3')">▶ Play message</button>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re patient</h2>
+<p>
+    
+With how hesitant I was about getting into another relationship,<br> </br> I really thought you’d get tired of waiting at some point butttt, we’re here today, yaayyyy
+
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re intentional</h2>
+<p>
+    The way you showed up wasn’t random (when you fell in love with my wonderful self)
+<br> </br>
+    You were deliberate and genuine in everything concerning us, it was the sweetest thing to witness 
+
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re easy to talk to</h2>
+<p>
+    
+Opening up to you is easy, even when I don’t usually do that with people.
+<br> </br>
+You are someone I trust with my thoughts and feelings, I’m pretty sure it’s obvious with how much I talk to you about stuff😭
+
+</p>
+<img src="opening-up.jpg" alt="proof">
+
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re driven </h2>
+<p>
+    Even though you may not see it, I do
+</p>
+<p>
+One thing about you, as long as you have a goal??? You never stop or slow down until you achieve it 
+<br> </br>
+Lock in dey fear you fr😭
+
+</p>
+<img src="driven.jpg" alt="proof">
+
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re attentive</h2>
+<p>
+    
+You notice things.
+</p>
+<p>
+My feelings, my moods, the little shifts in how I am… you pay attention.
+<br> </br>
+Remember when I had to type that project report?? I literally just complained about it and you sorted it out, meant so much to me fr😭
+
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>Your artistic mind</h2>
+<p>
+    
+Things that most people would overlook, you don’t.
+<br> </br>
+You see details, you pay attention, and you make them matter.
+<br> </br>
+You see art in literally everything, music, clothes, even in people, it’s admirable. 
+
+</p>
+<img src="artistic.jpg" alt="proof">
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You pay attention to detail</h2>
+<p>
+    
+Nobody ever thought twice about my birthmark… not even me.
+<br> </br>
+But you did, which is sooo crazy😭
+</p>
+<p>
+You made me see it as something beyond ordinary, something unique
+<br> </br>
+That means everything to me.
+
+</p>
+<img src="detail.jpg" alt="proof">
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You think you know me so well (you do😭)</h2>
+<p>
+  
+  In a way, this is also you being attentive but I’m gonna highlight it  anyway
+<br> </br>
+  As much as I always predict your actions, it’s almost always the same thing with you😭😭
+
+</p>
+<img src="know me.jpg" alt="proof">
+
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>I love love with youuu</h2>
+<p>
+    
+The ease of our conversations, how we can spend time calling each other, even when we have nothing to say😂
+<br> </br>
+It’s literally everythingggg😭
+<br> </br>
+don't even get me started on the sexual chemistry, I'm pretty sure you remember that one text🫦
+
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re helpful and kind</h2>
+<p>
+    
+You didn’t have to study with me during my exams.
+<br> </br>
+You didn’t have to read those PDFs with me, ask me questions, or make sure I was prepared…
+<br> </br>
+But you did.
+</p>
+<p>
+Night after night, as long as I didn’t fall asleep too early, you stayed and helped me.
+<br> </br>
+And honestly, that made this exam period one of the best for me (even though I haven’t written a lot yet 😂).
+
+</p>
+<img src="kind.jpg" alt="proof">
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re selfless</h2>
+<p>
+    
+This goes beyond our relationship, it’s who you are as a person.
+<br> </br>
+To know you is to know someone good.
+<br> </br>
+To have you as a friend is to have someone solid in your corner.
+</p>
+<p>
+You give, you show up, you care… and that says everything about you.
+
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re open-minded</h2>
+<p>
+    
+One thing I really love about you is how open minded you are.
+<br> </br> 
+Even in our little “debates” 😂
+</p>
+<p>
+Those conversations? They’ve actually opened my eyes a lot.
+<br> </br>
+You always try to see both sides, you always emphasize understanding, and I love that about you so much.
+</p>
+<p>
+It’s not just about being right for you (even though we both know you love a good debate😭); it’s about learning, and growing, and becoming better.
+
+<br> </br>
+That’s something I deeply admire about you.
+
+
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’re the cutestttt😂</h2>
+<p>
+    
+I have to say this one properly 😭
+<br> </br>
+The way you randomly start talking about physics or drop random amazing facts… especially when you’re trying to avoid a conversation?? 😭
+</p>
+<p>
+It’s actually so funny and so cute at the same time.
+<br> </br>
+If there’s one thing I can count on, it’s that you will somehow bring up a physics formula 😂
+<br> </br>
+And honestly? I wouldn’t even change that for anything.
+
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>This is just a glimpse…</h2>
+
+<button onclick="next()">Next</button>
+</div>
+
+<div class="slide">
+<h2>You’ve come to the end of this website…</h2>
+<p>
+But this is no limitation to who you are. 
+<br> </br>
+There’s so much more to you than I could ever fit here.
+</p>
+<p>
+Happy birthday my sugarlicious loverrrrr 😛❤️
+<br> </br>
+I love youu.
+</p>
+</div>
+
+<script>
+let current = 0;
+let slides = document.querySelectorAll(".slide");
+
+const text = "Happy Birthday Uzobabyyyyy❤️";
+let index = 0;
+
+function typeEffect() {
+  let sound = document.getElementById("typeSound");
+
+  if (index < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(index);
+
+    sound.currentTime = 0;
+    sound.play();
+
+    index++;
+    setTimeout(typeEffect, 70);
+  }
+}
+
+function openLetter(){
+ document.querySelector(".envelope").classList.add("open");
+
+ setTimeout(()=>{
+   document.getElementById("intro").style.display="none";
+   document.getElementById("reveal").style.display="flex";
+
+   typeEffect();
+
+ },800);
+}
+
+function startSlides(){
+ document.getElementById("reveal").style.display="none";
+ slides[0].classList.add("active");
+}
+
+let audioPlayer = new Audio();
+
+function playVoice(src){
+ audioPlayer.src = src;
+ audioPlayer.play();
+}
+
+
+function next(){
+  // Stop any playing audio
+  if (typeof audioPlayer !== "undefined") {
+    audioPlayer.pause();
+    audioPlayer.currentTime = 0;
+  }
+
+  // Move to next slide
+  slides[current].classList.remove("active");
+  current++;
+
+  if(current < slides.length){
+    slides[current].classList.add("active");
+  }
+}
+
+</script>
+
+</body>
+</html>
